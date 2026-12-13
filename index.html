@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f5fa"><title>Numberlink — Offline Puzzle</title>
+<link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+</head>
+<body>
+<main class="app">
+  <header class="top"><div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 13h23v22H13" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><circle cx="12" cy="13" r="6" fill="#55d7ef"/><circle cx="13" cy="35" r="6" fill="#55d7ef"/><path d="M12 23h12" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/></svg></div><div><h1>Numberlink<span>.</span></h1><p>Connect the pairs. Fill the board.</p></div></div><span class="offline"><i></i> Offline ready</span></header>
+  <section class="game-card" aria-label="Numberlink game">
+    <div class="mode-row"><div class="mode-group" role="group" aria-label="Difficulty"><button class="mode" data-mode="easy">Easy</button><button class="mode" data-mode="medium">Medium</button><button class="mode" data-mode="hard">Hard</button></div><button id="new" class="new"><svg viewBox="0 0 24 24"><path d="M3 7h3c5 0 7 10 12 10h3m-4-4 4 4-4 4M3 17h3c1.5 0 2.7-1 3.7-2.4M14 9c1.2-1.3 2.4-2 4-2h3m-4-4 4 4-4 4"/></svg> New puzzle</button></div>
+    <div class="stats"><div><span class="stat-label">Board</span><strong id="size">5 × 5</strong></div><div><span class="stat-label">Pairs</span><strong id="pairs">0 / 4</strong></div><div class="fill-stat"><span class="stat-label">Filled <strong id="fill">0%</strong></span><div class="meter" role="progressbar" aria-label="Cells filled" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="meter-fill"></div></div></div></div>
+    <div class="board-shell"><div id="board" class="board" role="grid" aria-label="Numberlink puzzle board"><div id="cells" class="cells"></div><svg id="lines" class="lines" aria-hidden="true"></svg><div id="dots" class="dots" aria-hidden="true"></div></div></div>
+    <div class="tools" role="group" aria-label="Puzzle controls">
+      <button id="undo" class="tool undo"><svg viewBox="0 0 24 24"><path d="m9 5-6 6 6 6M3 11h11a6 6 0 0 1 6 6"/></svg>Undo</button>
+      <button id="hint" class="tool hint"><svg viewBox="0 0 24 24"><path d="M9 18h6m-5 4h4M8 14a7 7 0 1 1 8 0c-1 .8-1 1.5-1 2h-6c0-.5 0-1.2-1-2Z"/></svg>Hint</button>
+      <button id="reset" class="tool reset"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.7 7M3 4v7h7"/></svg>Reset</button>
+      <button id="theme" class="tool neutral" aria-label="Toggle dark mode" title="Toggle dark mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>Theme</span></button>
+      <button id="sound" class="tool neutral" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3m13 0a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg><span>Sound</span></button>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite">Drag from a number to its matching number.</p>
+    <div id="win" class="win" hidden><div class="win-icon">✓</div><div><strong>Puzzle complete!</strong><span>Every pair connected and every cell filled.</span></div><button id="again">Play again</button></div>
+  </section>
+  <footer><details><summary>How to play</summary><p>Connect matching numbers with continuous horizontal or vertical paths. Paths cannot cross, overlap, or pass through another number. Fill every square to win. Drag with a mouse or finger, or tap a number and adjacent squares. Keyboard: use arrow keys to move focus, Enter or Space to draw, and Escape to deselect. Select a path to redraw or shorten it. Hint reveals one step of a valid solution; it may adjust conflicting paths. Reset clears this puzzle, while New puzzle generates another one.</p></details><span>No levels. No timer. Just puzzles.</span></footer>
+</main>
+</body></html>
